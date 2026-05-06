@@ -1,0 +1,33 @@
+{% for msg in mensagens %}
+<div class="msg {% if msg.tipo == 'enviada' %}enviada{% else %}recebida{% endif %}">
+
+    {% if msg.arquivo %}
+    {% if ".jpg" in msg.arquivo.url or ".png" in msg.arquivo.url or ".jpeg" in msg.arquivo.url %}
+    <img src="{{ msg.arquivo.url }}" style="max-width: 100%; border-radius: 5px;">
+    <br>
+    {% elif ".ogg" in msg.arquivo.url or ".mp3" in msg.arquivo.url or ".webm" in msg.arquivo.url %}
+    <audio controls style="max-width: 250px;">
+        {% if ".ogg" in msg.arquivo.url %}
+        <source src="{{ msg.arquivo.url }}" type="audio/ogg">
+        {% elif ".mp3" in msg.arquivo.url %}
+        <source src="{{ msg.arquivo.url }}" type="audio/mpeg">
+        {% else %}
+        <source src="{{ msg.arquivo.url }}" type="audio/webm">
+        {% endif %}
+    </audio>
+    {% else %}
+    <div class="d-flex align-items-center">
+        <span style="font-size: 24px; margin-right: 10px;">📄</span>
+        <a href="{{ msg.arquivo.url }}" target="_blank" class="text-decoration-none">
+            Baixar Arquivo
+        </a>
+    </div>
+    {% endif %}
+    <small class="d-block text-muted mt-1">{{ msg.texto }}</small>
+    {% else %}
+    {{ msg.texto }}
+    {% endif %}
+
+    <span class="msg-time">{{ msg.data_hora|date:"H:i" }}</span>
+</div>
+{% endfor %}
